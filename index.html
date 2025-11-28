@@ -49,23 +49,6 @@
             background-size: contain;
         }
 
-        .translate-btn {
-            position: fixed;
-            top: 100px;
-            right: 30px;
-            z-index: 999;
-            background: linear-gradient(135deg, #FFD700, #FFA500);
-            color: #002776;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
-            transition: all 0.3s ease;
-        }
-
         .translate-btn:hover {
             transform: translateY(-3px);
             box-shadow: 0 12px 35px rgba(255, 215, 0, 0.7);
@@ -411,6 +394,27 @@
             margin-top: clamp(2rem, 4vh, 3rem);
         }
 
+        .translate-btn {
+    position: static;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #002776;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.translate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+    background: linear-gradient(135deg, #FFA500, #FFD700);
+}
+
         .info-card {
             background: linear-gradient(135deg, rgba(0,151,57,0.15), rgba(0,39,118,0.15));
             border-radius: 25px;
@@ -649,137 +653,115 @@
 
         /* Responsividade para Tablets Portrait e menor */
         @media (max-width: 768px) {
-            .menu-toggle {
-                display: flex;
-            }
+    nav {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .logo {
+        grid-column: 1;
+    }
+    
+    .translate-btn {
+        grid-column: 2;
+        justify-self: end;
+        font-size: 0.75rem;
+        padding: 6px 14px;
+    }
+    
+    .menu-toggle {
+        grid-column: 3;
+        display: flex;
+    }
 
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                right: -100%;
-                background: rgba(0,39,118,0.98);
-                width: 280px;
-                height: calc(100vh - 80px);
-                flex-direction: column;
-                padding: 2rem 1rem;
-                gap: 0.5rem;
-                transition: right 0.4s ease;
-                box-shadow: -5px 0 20px rgba(0,0,0,0.5);
-                overflow-y: auto;
-            }
+    .nav-links {
+        position: fixed;
+        top: 80px;
+        right: -100%;
+        background: rgba(0,39,118,0.98);
+        width: 280px;
+        height: calc(100vh - 80px);
+        flex-direction: column;
+        padding: 2rem 1rem;
+        gap: 0.5rem;
+        transition: right 0.4s ease;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+        overflow-y: auto;
+        grid-column: 1 / -1;
+    }
 
-            .nav-links.active {
-                right: 0;
-            }
+    .nav-links.active {
+        right: 0;
+    }
 
-            .nav-links li {
-                width: 100%;
-            }
+    .nav-links li {
+        width: 100%;
+    }
 
-            .nav-links a {
-                width: 100%;
-                display: block;
-                padding: 15px 20px;
-                text-align: center;
-                font-size: 1rem;
-            }
+    .nav-links a {
+        width: 100%;
+        display: block;
+        padding: 15px 20px;
+        text-align: center;
+        font-size: 1rem;
+    }
+}
 
-            .translate-btn {
-                top: 15px;
-                right: 60px;
-                padding: 8px 16px;
-                font-size: 0.8rem;
-            }
-        }
+@media (max-width: 600px) {
+    .translate-btn {
+        font-size: 0.7rem;
+        padding: 5px 12px;
+    }
 
-        @media (max-width: 600px) {
-            .translate-btn {
-                top: 18px;
-                right: 55px;
-                padding: 7px 14px;
-                font-size: 0.75rem;
-            }
+    .nav-links {
+        width: 250px;
+        top: 75px;
+        height: calc(100vh - 75px);
+    }
+}
 
-            .nav-links {
-                width: 250px;
-                top: 75px;
-                height: calc(100vh - 75px);
-            }
+@media (max-width: 480px) {
+    .translate-btn {
+        font-size: 0.65rem;
+        padding: 5px 10px;
+    }
 
-            .nav-links a {
-                padding: 12px 18px;
-                font-size: 0.95rem;
-            }
-        }
+    .nav-links {
+        width: 220px;
+        top: 70px;
+        height: calc(100vh - 70px);
+    }
+}
 
-        @media (max-width: 480px) {
-            .translate-btn {
-                top: 20px;
-                right: 50px;
-                padding: 6px 12px;
-                font-size: 0.7rem;
-            }
+@media (max-width: 375px) {
+    .translate-btn {
+        font-size: 0.6rem;
+        padding: 4px 8px;
+    }
 
-            .nav-links {
-                width: 220px;
-                top: 70px;
-                height: calc(100vh - 70px);
-            }
+    .nav-links {
+        width: 200px;
+        top: 68px;
+        height: calc(100vh - 68px);
+    }
+}
 
-            .nav-links a {
-                padding: 12px 15px;
-                font-size: 0.9rem;
-            }
-        }
+@media (max-width: 320px) {
+    .translate-btn {
+        font-size: 0.55rem;
+        padding: 4px 6px;
+    }
 
-        @media (max-width: 375px) {
-            .translate-btn {
-                top: 22px;
-                right: 48px;
-                padding: 5px 10px;
-                font-size: 0.65rem;
-            }
-
-            .nav-links {
-                width: 200px;
-                top: 68px;
-                height: calc(100vh - 68px);
-                padding: 1.5rem 0.8rem;
-            }
-
-            .nav-links a {
-                padding: 10px 12px;
-                font-size: 0.85rem;
-            }
-        }
-
-        @media (max-width: 320px) {
-            .translate-btn {
-                top: 24px;
-                right: 45px;
-                padding: 5px 8px;
-                font-size: 0.6rem;
-            }
-
-            .nav-links {
-                width: 180px;
-                top: 65px;
-                height: calc(100vh - 65px);
-                padding: 1.2rem 0.6rem;
-            }
-
-            .nav-links a {
-                padding: 10px;
-                font-size: 0.8rem;
-            }
-        }
+    .nav-links {
+        width: 180px;
+        top: 65px;
+        height: calc(100vh - 65px);
+    }
+}
     </style>
 </head>
-<body data-lang="pt">
-    <button class="translate-btn" onclick="toggleLanguage()">
-        <span class="pt">🇺🇸 English</span>
-        <span class="en">🇧🇷 Português</span>
-    </button>
 
     <header>
         <nav>
@@ -793,6 +775,11 @@
                 <span></span>
                 <span></span>
             </div>
+
+            <button class="translate-btn" onclick="toggleLanguage()">
+        <span class="pt">🇺🇸 EN</span>
+        <span class="en">🇧🇷 PT</span>
+    </button>
 
             <ul class="nav-links" id="navLinks">
                 <li><a onclick="showSection('inicio')">
@@ -1092,7 +1079,7 @@
                     <span class="en">80s Playlist</span>
                 </h2>
                 <div class="spotify-player">
-                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX1npqmpFAiNZ?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/playlist/1tkg0zvPgSRhVGioraojgq?si=HUJUGm-bTIm3qRQszwH-Rw&pi=bHag-oIfT5mrl" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
             </div>
         </div>
