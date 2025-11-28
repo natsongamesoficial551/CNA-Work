@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anos 80 - Cultura Brasileira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            opacity: 0.03;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            top: 10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80" fill="%23ffffff">🎸</text></svg>') no-repeat center;
+            background-size: contain;
+        }
+
+        body::after {
+            bottom: 15%;
+            right: -5%;
+            width: 350px;
+            height: 350px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80" fill="%23ffffff">🎵</text></svg>') no-repeat center;
+            background-size: contain;
+        }
+
+        .translate-btn {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            z-index: 999;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #002776;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .translate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.7);
+            background: linear-gradient(135deg, #FFA500, #FFD700);
+        }
+
+        /* Menu Hamburguer */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #FFD700;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        body[data-lang="en"] .pt {
+            display: none;
+        }
+
+        body[data-lang="pt"] .en {
+            display: none;
+        }
+
+        .en {
+            display: none !important;
+        }
+
+        body[data-lang="en"] .pt {
+            display: none !important;
+        }
+
+        body[data-lang="en"] .en {
+            display: block !important;
+        }
+
+        body[data-lang="pt"] .en {
+            display: none !important;
+        }
+
+        body[data-lang="pt"] .pt {
+            display: block !important;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(0,151,57,0.95) 0%, rgba(0,39,118,0.95) 50%, rgba(255,215,0,0.95) 100%);
+            backdrop-filter: blur(15px);
+            padding: 1.2rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            border-bottom: 3px solid rgba(255,215,0,0.6);
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #009739, #FFD700, #002776);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 700;
+            color: white;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            background: linear-gradient(135deg, #FFD700, #FFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: clamp(0.8rem, 1.5vw, 1.5rem);
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: clamp(0.85rem, 1vw, 1rem);
+            transition: all 0.3s ease;
+            padding: 10px 18px;
+            border-radius: 25px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #FFD700;
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::before {
+            width: 80%;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        section {
+            min-height: 100vh;
+            padding: clamp(100px, 15vh, 120px) 5% clamp(60px, 10vh, 80px);
+            display: none;
+            position: relative;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #FFD700;
+            text-align: center;
+            margin-bottom: clamp(2rem, 5vh, 3rem);
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.6);
+            animation: fadeInDown 1s ease;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #FFD700;
+            margin-bottom: clamp(1.5rem, 3vh, 2rem);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
+            gap: clamp(2rem, 5vw, 4rem);
+            margin-bottom: clamp(2rem, 5vh, 4rem);
+            align-items: center;
+        }
+
+        .hero-text {
+            background: linear-gradient(135deg, rgba(0,151,57,0.15), rgba(0,39,118,0.15));
+            padding: clamp(2rem, 4vw, 3rem);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,215,0,0.4);
+            animation: fadeInLeft 1s ease;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            transition: all 0.5s ease;
+        }
+
+        .hero-text:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(255,215,0,0.3);
+        }
+
+        .hero-text p {
+            color: white;
+            line-height: 1.9;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .hero-image {
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: fadeInRight 1s ease;
+            transition: all 0.5s ease;
+            border: 3px solid rgba(255,215,0,0.5);
+            max-width: 100%;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 30px 80px rgba(255,215,0,0.4);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: clamp(300px, 50vw, 450px);
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.1);
+        }
+
+        .content-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
+            gap: clamp(2rem, 5vw, 4rem);
+            margin-top: clamp(2rem, 5vh, 4rem);
+            align-items: center;
+        }
+
+        .content-text {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(0,151,57,0.1));
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            border-radius: 20px;
+            border-left: 5px solid #FFD700;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transition: all 0.5s ease;
+        }
+
+        .content-text:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(255,215,0,0.3);
+        }
+
+        .content-text h3 {
+            color: #FFD700;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .content-text p {
+            color: white;
+            line-height: 1.9;
+            font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+            text-align: justify;
+        }
+
+        .content-image {
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            transition: all 0.5s ease;
+            border: 3px solid rgba(255,215,0,0.5);
+            max-width: 100%;
+        }
+
+        .content-image:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 30px 80px rgba(255,215,0,0.4);
+        }
+
+        .content-image img {
+            width: 100%;
+            height: clamp(300px, 45vw, 400px);
+            object-fit: cover;
+            background: white;
+            transition: transform 0.5s ease;
+        }
+
+        .content-image:hover img {
+            transform: scale(1.1);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+            gap: clamp(2rem, 4vw, 3rem);
+            margin-top: clamp(2rem, 4vh, 3rem);
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(0,151,57,0.15), rgba(0,39,118,0.15));
+            border-radius: 25px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,215,0,0.4);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(50px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .info-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .info-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 70px rgba(255,215,0,0.5);
+            border-color: #FFD700;
+        }
+
+        .info-card img {
+            width: 100%;
+            height: clamp(250px, 35vw, 350px);
+            object-fit: cover;
+            background: white;
+            transition: transform 0.5s ease;
+        }
+
+        .info-card:hover img {
+            transform: scale(1.15);
+        }
+
+        .info-content {
+            padding: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .info-content h3 {
+            color: #FFD700;
+            font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .info-content p {
+            color: white;
+            line-height: 1.7;
+            font-size: clamp(0.9rem, 1.5vw, 1rem);
+            text-align: justify;
+        }
+
+        .spotify-section {
+            margin-top: clamp(3rem, 6vh, 5rem);
+            background: linear-gradient(135deg, rgba(0,151,57,0.15), rgba(0,39,118,0.15));
+            padding: clamp(2rem, 4vw, 3rem);
+            border-radius: 25px;
+            border: 2px solid rgba(255,215,0,0.4);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .spotify-section h2 {
+            text-align: center;
+            margin-bottom: clamp(1.5rem, 3vh, 2rem);
+        }
+
+        .spotify-player {
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .spotify-player iframe {
+            width: 100%;
+            height: clamp(300px, 40vw, 352px);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: clamp(1.5rem, 3vw, 2.5rem);
+            margin-top: clamp(2rem, 4vh, 3rem);
+        }
+
+        .team-card {
+            background: linear-gradient(135deg, rgba(0,151,57,0.15), rgba(0,39,118,0.15));
+            padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2rem);
+            border-radius: 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,215,0,0.4);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(50px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .team-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .team-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 70px rgba(255,215,0,0.5);
+            border-color: #FFD700;
+        }
+
+        .team-card h3 {
+            color: #FFD700;
+            font-size: clamp(1.5rem, 3vw, 1.8rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .team-card p {
+            color: white;
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            font-weight: 300;
+        }
+
+        .teacher-card {
+            grid-column: span 1;
+            background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(0,151,57,0.2));
+            border: 3px solid #FFD700;
+        }
+
+        footer {
+            background: linear-gradient(135deg, rgba(0,39,118,0.95), rgba(0,0,0,0.95));
+            padding: clamp(2rem, 4vw, 3rem) 5%;
+            text-align: center;
+            border-top: 3px solid #FFD700;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            color: white;
+            font-size: clamp(0.9rem, 1.5vw, 1rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .natan-info {
+            margin-top: clamp(1.5rem, 3vh, 2rem);
+        }
+
+        .natan-info p {
+            color: #FFD700;
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .natan-links {
+            display: flex;
+            justify-content: center;
+            gap: clamp(1rem, 2vw, 2rem);
+            flex-wrap: wrap;
+        }
+
+        .natan-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px clamp(15px, 3vw, 25px);
+            background: rgba(255,215,0,0.2);
+            border: 2px solid #FFD700;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 1.5vw, 1rem);
+        }
+
+        .natan-links a:hover {
+            background: #FFD700;
+            color: #002776;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+        }
+
+        /* Responsividade para Desktops Ultra-Wide (2560px+) */
+        @media (min-width: 2560px) {
+            .container {
+                max-width: 2400px;
+            }
+            
+            nav {
+                max-width: 2400px;
+            }
+            
+            .hero-content,
+            .content-section {
+                gap: 6rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            }
+        }
+
+        /* Responsividade para Desktops Grande (1920px - 2560px) */
+        @media (min-width: 1920px) and (max-width: 2559px) {
+            .container {
+                max-width: 1800px;
+            }
+            
+            .info-grid {
+                grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            }
+        }
+
+        /* Responsividade para Desktops Padrão (1440px - 1919px) */
+        @media (min-width: 1440px) and (max-width: 1919px) {
+            .container {
+                max-width: 1400px;
+            }
+        }
+
+        /* Responsividade para Laptops (1024px - 1439px) */
+        @media (min-width: 1024px) and (max-width: 1439px) {
+            .translate-btn {
+                top: 90px;
+                right: 20px;
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .hero-content,
+            .content-section {
+                gap: 3rem;
+            }
+        }
+
+        /* Responsividade para Tablets Portrait e menor */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                background: rgba(0,39,118,0.98);
+                width: 280px;
+                height: calc(100vh - 80px);
+                flex-direction: column;
+                padding: 2rem 1rem;
+                gap: 0.5rem;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+                overflow-y: auto;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                width: 100%;
+                display: block;
+                padding: 15px 20px;
+                text-align: center;
+                font-size: 1rem;
+            }
+
+            .translate-btn {
+                top: 15px;
+                right: 60px;
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .translate-btn {
+                top: 18px;
+                right: 55px;
+                padding: 7px 14px;
+                font-size: 0.75rem;
+            }
+
+            .nav-links {
+                width: 250px;
+                top: 75px;
+                height: calc(100vh - 75px);
+            }
+
+            .nav-links a {
+                padding: 12px 18px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .translate-btn {
+                top: 20px;
+                right: 50px;
+                padding: 6px 12px;
+                font-size: 0.7rem;
+            }
+
+            .nav-links {
+                width: 220px;
+                top: 70px;
+                height: calc(100vh - 70px);
+            }
+
+            .nav-links a {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .translate-btn {
+                top: 22px;
+                right: 48px;
+                padding: 5px 10px;
+                font-size: 0.65rem;
+            }
+
+            .nav-links {
+                width: 200px;
+                top: 68px;
+                height: calc(100vh - 68px);
+                padding: 1.5rem 0.8rem;
+            }
+
+            .nav-links a {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .translate-btn {
+                top: 24px;
+                right: 45px;
+                padding: 5px 8px;
+                font-size: 0.6rem;
+            }
+
+            .nav-links {
+                width: 180px;
+                top: 65px;
+                height: calc(100vh - 65px);
+                padding: 1.2rem 0.6rem;
+            }
+
+            .nav-links a {
+                padding: 10px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body data-lang="pt">
+    <button class="translate-btn" onclick="toggleLanguage()">
+        <span class="pt">🇺🇸 English</span>
+        <span class="en">🇧🇷 Português</span>
+    </button>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="pt">CNA 80s</span>
+                <span class="en">CNA 80s</span>
+            </div>
+
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="showSection('inicio')">
+                    <span class="pt">Inicio</span>
+                    <span class="en">Home</span>
+                </a></li>
+                <li><a onclick="showSection('fatos')">
+                    <span class="pt">Fatos Históricos</span>
+                    <span class="en">Historical Facts</span>
+                </a></li>
+                <li><a onclick="showSection('costumes')">
+                    <span class="pt">Costumes Brasileiros</span>
+                    <span class="en">Brazilian Customs</span>
+                </a></li>
+                <li><a onclick="showSection('curiosidades')">
+                    <span class="pt">Curiosidades</span>
+                    <span class="en">Curiosities</span>
+                </a></li>
+                <li><a onclick="showSection('musica')">
+                    <span class="pt">Música</span>
+                    <span class="en">Music</span>
+                </a></li>
+                <li><a onclick="showSection('equipe')">
+                    <span class="pt">Equipe</span>
+                    <span class="en">Team</span>
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="active">
+        <div class="container">
+            <h1>
+                <span class="pt">Bem-vindo aos Anos 80 no Brasil</span>
+                <span class="en">Welcome to the 80s in Brazil</span>
+            </h1>
+            
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>
+                        <span class="pt">Uma Década Inesquecível</span>
+                        <span class="en">An Unforgettable Decade</span>
+                    </h2>
+                    <p class="pt">Os anos 80 foram marcados por intensas transformações políticas, culturais e sociais no Brasil. Foi a década da redemocratização, do movimento Diretas Já, e do fim da ditadura militar.</p>
+                    <p class="en">The 80s were marked by intense political, cultural and social transformations in Brazil. It was the decade of redemocratization, the Diretas Já movement, and the end of military dictatorship.</p>
+                    
+                    <p class="pt">A cultura brasileira explodiu com o Rock Nacional, música pop, e uma identidade visual única. Artistas como Rita Lee, Cazuza e tantos outros marcaram essa época com suas músicas e estilos inconfundíveis.</p>
+                    <p class="en">Brazilian culture exploded with Rock Nacional, pop music, and a unique visual identity. Artists like Rita Lee, Cazuza and many others marked this era with their unmistakable music and styles.</p>
+                    
+                    <p class="pt">Foi também a era dos costumes tipicamente brasileiros se consolidando: o cafezinho, o filtro de barro, a brasilidade em cada detalhe do cotidiano.</p>
+                    <p class="en">It was also the era when typically Brazilian customs were consolidated: the cafezinho, the clay filter, brasilidade in every detail of daily life.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="blog1.jpeg" alt="Rita Lee">
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="content-image">
+                    <img src="blog2.jpeg" alt="Cazuza">
+                </div>
+                <div class="content-text">
+                    <h3>
+                        <span class="pt">O Rock e a MPB dos Anos 80</span>
+                        <span class="en">Rock and MPB of the 80s</span>
+                    </h3>
+                    <p class="pt">Cazuza, com sua irreverência e talento, se tornou um dos maiores ícones do rock nacional. Suas letras falavam sobre amor, política, liberdade e a juventude da época.</p>
+                    <p class="en">Cazuza, with his irreverence and talent, became one of the greatest icons of Brazilian rock. His lyrics spoke about love, politics, freedom and the youth of the time.</p>
+                    
+                    <p class="pt">O rock brasileiro ganhou força nas rádios e na TV, com bandas e artistas solo que revolucionaram a música popular brasileira. Era uma época de liberdade de expressão reconquistada.</p>
+                    <p class="en">Brazilian rock gained strength on radio and TV, with bands and solo artists who revolutionized Brazilian popular music. It was a time of reconquered freedom of expression.</p>
+                    
+                    <p class="pt">A música dos anos 80 no Brasil misturava rock, pop, new wave e ritmos tradicionais brasileiros, criando uma identidade sonora única que marcou gerações.</p>
+                    <p class="en">The music of the 80s in Brazil mixed rock, pop, new wave and traditional Brazilian rhythms, creating a unique sound identity that marked generations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fatos">
+        <div class="container">
+            <h1>
+                <span class="pt">Fatos Históricos dos Anos 80</span>
+                <span class="en">Historical Facts of the 80s</span>
+            </h1>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <img src="RitaLEE.jpeg" alt="Rita Lee">
+                    <div class="info-content">
+                        <h3>
+                            <span class="pt">Rita Lee - A Rainha do Rock</span>
+                            <span class="en">Rita Lee - The Queen of Rock</span>
+                        </h3>
+                        <p class="pt">Rita Lee consolidou-se nos anos 80 como a maior estrela feminina do rock brasileiro. Com hits como "Lança Perfume" e "Mania de Você", ela dominou as paradas de sucesso. Sua irreverência, estilo único e talento musical fizeram dela um ícone atemporal da cultura pop brasileira. Rita representava a liberdade e a ousadia da mulher brasileira na década de 80.</p>
+                        <p class="en">Rita Lee established herself in the 80s as the biggest female star of Brazilian rock. With hits like "Lança Perfume" and "Mania de Você", she dominated the charts. Her irreverence, unique style and musical talent made her a timeless icon of Brazilian pop culture. Rita represented the freedom and boldness of Brazilian women in the 80s.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <img src="Cazuza.jpg" alt="Cazuza">
+                    <div class="info-content">
+                        <h3>
+                            <span class="pt">Cazuza - Voz de uma Geração</span>
+                            <span class="en">Cazuza - Voice of a Generation</span>
+                        </h3>
+                        <p class="pt">Cazuza se tornou porta-voz de uma geração que lutava por liberdade e democracia. Com letras politizadas e românticas, ele cantou sobre os anseios da juventude brasileira. Músicas como "Ideologia", "Brasil" e "Exagerado" marcaram época. Sua luta contra o preconceito e sua postura destemida fizeram dele um símbolo de resistência e autenticidade.</p>
+                        <p class="en">Cazuza became the spokesperson for a generation fighting for freedom and democracy. With politicized and romantic lyrics, he sang about the aspirations of Brazilian youth. Songs like "Ideologia", "Brasil" and "Exagerado" marked an era. His fight against prejudice and his fearless stance made him a symbol of resistance and authenticity.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <img src="inicio1.jpeg" alt="Brasileiragem">
+                    <div class="info-content">
+                        <h3>
+                            <span class="pt">A Brasilidade em Alta</span>
+                            <span class="en">Brasilidade on the Rise</span>
+                        </h3>
+                        <p class="pt">Os anos 80 viram o fortalecimento da identidade brasileira. O design gráfico nacional ganhou características únicas, com tipografias ousadas e cores vibrantes que remetiam às bandeiras e à alegria tropical do país. A estética "brasileiragem" influenciou desde capas de discos até campanhas publicitárias, celebrando nossa cultura com orgulho.</p>
+                        <p class="en">The 80s saw the strengthening of Brazilian identity. National graphic design gained unique characteristics, with bold typography and vibrant colors that referred to the flags and tropical joy of the country. The "brasileiragem" aesthetic influenced everything from album covers to advertising campaigns, celebrating our culture with pride.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <img src="inicio2.jpeg" alt="Saudade">
+                    <div class="info-content">
+                        <h3>
+                            <span class="pt">Saudade - Sentimento Brasileiro</span>
+                            <span class="en">Saudade - Brazilian Feeling</span>
+                        </h3>
+                        <p class="pt">O conceito de "saudade" ganhou representações visuais únicas nos anos 80. A cultura popular brasileira, com suas referências regionais, foi celebrada em pôsteres, adesivos e arte popular. O peixe, símbolo da fartura e da costa brasileira, aparecia frequentemente nessas representações nostálgicas que celebravam as tradições e o jeito brasileiro de ser.</p>
+                        <p class="en">The concept of "saudade" gained unique visual representations in the 80s. Brazilian popular culture, with its regional references, was celebrated in posters, stickers and popular art. The fish, symbol of abundance and the Brazilian coast, frequently appeared in these nostalgic representations that celebrated traditions and the Brazilian way of being.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="costumes">
+        <div class="container">
+            <h1>
+                <span class="pt">Costumes Brasileiros dos Anos 80</span>
+                <span class="en">Brazilian Customs of the 80s</span>
+            </h1>
+            
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>
+                        <span class="pt">O Cafezinho Brasileiro</span>
+                        <span class="en">The Brazilian Coffee</span>
+                    </h2>
+                    <p class="pt">O café sempre foi parte fundamental da cultura brasileira, mas nos anos 80 o ritual do cafezinho ganhou ainda mais importância. Em cada casa, escritório ou comércio, o café estava sempre fresquinho, representando hospitalidade e acolhimento.</p>
+                    <p class="en">Coffee has always been a fundamental part of Brazilian culture, but in the 80s the ritual of cafezinho gained even more importance. In every home, office or business, coffee was always fresh, representing hospitality and warmth.</p>
+                    
+                    <p class="pt">A xícara de café era servida em porcelana decorada, muitas vezes com motivos florais em azul e dourado, refletindo a estética da época. Tomar café era um momento de pausa, conversa e confraternização.</p>
+                    <p class="en">The coffee cup was served in decorated porcelain, often with floral motifs in blue and gold, reflecting the aesthetics of the time. Having coffee was a moment of pause, conversation and socializing.</p>
+                    
+                    <p class="pt">O café brasileiro, especialmente forte e encorpado, era motivo de orgulho nacional. A tradição de oferecer café aos visitantes era sagrada e demonstrava a generosidade do povo brasileiro.</p>
+                    <p class="en">Brazilian coffee, especially strong and full-bodied, was a source of national pride. The tradition of offering coffee to visitors was sacred and demonstrated the generosity of the Brazilian people.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="blog3.jpeg" alt="Xícara de café">
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="content-image">
+                    <img src="blog4.jpeg" alt="Filtro de barro">
+                </div>
+                <div class="content-text">
+                    <h3>
+                        <span class="pt">O Filtro de Barro</span>
+                        <span class="en">The Clay Filter</span>
+                    </h3>
+                    <p class="pt">O filtro de barro era presença obrigatória nas cozinhas brasileiras dos anos 80. Mais do que um utensílio, era um símbolo da tradição e do cuidado com a qualidade da água consumida pela família.</p>
+                    <p class="en">The clay filter was a mandatory presence in Brazilian kitchens in the 80s. More than a utensil, it was a symbol of tradition and care for the quality of water consumed by the family.</p>
+                    
+                    <p class="pt">A água filtrada no barro ficava naturalmente gelada e com sabor diferenciado. As famílias cuidavam de seus filtros como verdadeiros tesouros, limpando-os regularmente e substituindo as velas quando necessário.</p>
+                    <p class="en">Water filtered in clay was naturally cold and had a distinctive flavor. Families took care of their filters like true treasures, cleaning them regularly and replacing the candles when necessary.</p>
+                    
+                    <p class="pt">Ter um filtro de barro era demonstração de bom gosto e preocupação com a saúde. Eles eram fabricados artesanalmente, com desenhos decorativos e acabamentos caprichados, tornando-se peças de decoração da cozinha.</p>
+                    <p class="en">Having a clay filter was a demonstration of good taste and concern for health. They were handcrafted, with decorative designs and careful finishes, becoming kitchen decoration pieces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="curiosidades">
+        <div class="container">
+            <h1>
+                <span class="pt">Curiosidades dos Anos 80</span>
+                <span class="en">Curiosities of the 80s</span>
+            </h1>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <img src="Ritalee2.jfif" alt="Rita Lee">
+                    <div class="info-content">
+                        <h3>
+                            <span class="pt">Rita Lee e os Recordes</span>
+                            <span class="en">Rita Lee and the Records</span>
+                        </h3>
+                        <p class="pt">Rita Lee foi a artista brasileira que mais vendeu discos nos anos 80. Seus shows lotavam estádios e ela era presença constante na TV e rádio. Seu estilo fashion revolucionário influenciou toda uma geração de mulheres brasileiras. Rita também foi pioneira em abordar temas feministas e de liberdade em suas músicas.</p>
+                        <p class="en">Rita Lee was the Brazilian artist who sold the most records in the 80s. Her shows filled stadiums and she was a constant presence on TV and radio. Her revolutionary fashion style influenced an entire generation of Brazilian women. Rita was also a pioneer in addressing feminist and freedom themes in her music.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <img src="Cazuza.jpg" alt="Cazuza">
+                    <div class="info-content">
+                        <h3>
+                            <span class="pt">Cazuza no Cinema e Teatro</span>
+                            <span class="en">Cazuza in Cinema and Theater</span>
+                        </h3>
+                        <p class="pt">Além da música, Cazuza atuou em peças de teatro e filmes nos anos 80. Sua versatilidade artística impressionava. Ele também escrevia poesias e tinha uma veia literária forte, que transparecia em suas letras profundas e bem construídas. Cazuza era um intelectual disfarçado de roqueiro rebelde.</p>
+                        <p class="en">Besides music, Cazuza acted in theater plays and films in the 80s. His artistic versatility was impressive. He also wrote poetry and had a strong literary vein, which showed in his deep and well-constructed lyrics. Cazuza was an intellectual disguised as a rebel rocker.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <img src="blog3.jpeg" alt="Café">
+                    <div class="info-content">
+                        <h3>
+                            <span class="pt">O Brasil e o Café</span>
+                            <span class="en">Brazil and Coffee</span>
+                        </h3>
+                        <p class="pt">Nos anos 80, o Brasil ainda era o maior produtor mundial de café. O cafezinho era oferecido gratuitamente em praticamente todos os estabelecimentos comerciais. Era comum as pessoas tomarem café várias vezes ao dia, e existiam rituais específicos: café da manhã, café após o almoço, café da tarde. A cultura cafeeira estava no DNA do brasileiro.</p>
+                        <p class="en">In the 80s, Brazil was still the world's largest coffee producer. Cafezinho was offered free of charge in practically all commercial establishments. It was common for people to have coffee several times a day, and there were specific rituals: breakfast coffee, coffee after lunch, afternoon coffee. Coffee culture was in the Brazilian DNA.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <img src="downloa1d.jfif" alt="Filtro">
+                    <div class="info-content">
+                        <h3>
+                            <span class="pt">Artesanato em Barro</span>
+                            <span class="en">Clay Craftsmanship</span>
+                        </h3>
+                        <p class="pt">Os filtros de barro eram produzidos em diversas regiões do Brasil, especialmente no interior de São Paulo e Minas Gerais. Cada região tinha seu estilo característico. O barro utilizado tinha propriedades especiais que mantinham a água fresca naturalmente. A tradição de fabricação era passada de geração em geração, e algumas peças eram verdadeiras obras de arte.</p>
+                        <p class="en">Clay filters were produced in various regions of Brazil, especially in the interior of São Paulo and Minas Gerais. Each region had its characteristic style. The clay used had special properties that kept water fresh naturally. The manufacturing tradition was passed down from generation to generation, and some pieces were true works of art.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="musica">
+        <div class="container">
+            <h1>
+                <span class="pt">A Música dos Anos 80</span>
+                <span class="en">The Music of the 80s</span>
+            </h1>
+            
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>
+                        <span class="pt">Rock Nacional e MPB</span>
+                        <span class="en">National Rock and MPB</span>
+                    </h2>
+                    <p class="pt">Os anos 80 foram marcados pela explosão do rock nacional. Bandas como Legião Urbana, Titãs, Paralamas do Sucesso, Barão Vermelho, RPM e artistas solo como Cazuza e Rita Lee dominaram as rádios e a MTV Brasil.</p>
+                    <p class="en">The 80s were marked by the explosion of Brazilian rock. Bands like Legião Urbana, Titãs, Paralamas do Sucesso, Barão Vermelho, RPM and solo artists like Cazuza and Rita Lee dominated radio and MTV Brazil.</p>
+                    
+                    <p class="pt">A MPB também teve grandes nomes: Caetano Veloso, Gilberto Gil, Chico Buarque, Maria Bethânia continuavam produzindo obras-primas. Novos talentos como Djavan, Fábio Jr. e Simone conquistavam o público.</p>
+                    <p class="en">MPB also had great names: Caetano Veloso, Gilberto Gil, Chico Buarque, Maria Bethânia continued producing masterpieces. New talents like Djavan, Fábio Jr. and Simone won over the public.</p>
+                    
+                    <p class="pt">Os festivais de música lotavam estádios. O Rock in Rio 1985 foi um marco histórico, reunindo mais de 1,4 milhão de pessoas em 10 dias de festival, com artistas nacionais e internacionais.</p>
+                    <p class="en">Music festivals filled stadiums. Rock in Rio 1985 was a historic milestone, gathering over 1.4 million people in 10 days of festival, with national and international artists.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="images.jfif" alt="Cazuza">
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="content-image">
+                    <img src="images (1).jfif" alt="Rita Lee">
+                </div>
+                <div class="content-text">
+                    <h3>
+                        <span class="pt">Artistas que Marcaram Época</span>
+                        <span class="en">Artists Who Marked an Era</span>
+                    </h3>
+                    <p class="pt">Rita Lee lançou álbuns históricos como "Rita Lee" (1980) e "Saúde" (1981), consolidando-se como a maior estrela feminina do rock brasileiro. Suas músicas falavam de amor, liberdade e empoderamento feminino.</p>
+                    <p class="en">Rita Lee released historic albums like "Rita Lee" (1980) and "Saúde" (1981), establishing herself as the biggest female star of Brazilian rock. Her songs spoke of love, freedom and female empowerment.</p>
+                    
+                    <p class="pt">Cazuza, primeiro com o Barão Vermelho e depois em carreira solo, criou hinos da geração 80: "Ideologia", "Pro Dia Nascer Feliz", "Exagerado", "Brasil". Suas letras poéticas e politizadas ainda ecoam hoje.</p>
+                    <p class="en">Cazuza, first with Barão Vermelho and later in a solo career, created anthems of the 80s generation: "Ideologia", "Pro Dia Nascer Feliz", "Exagerado", "Brasil". His poetic and politicized lyrics still echo today.</p>
+                    
+                    <p class="pt">A diversidade musical da década era incrível: do rock ao samba, do pop ao forró, da new wave à música sertaneja. Os anos 80 foram verdadeiramente democráticos musicalmente.</p>
+                    <p class="en">The musical diversity of the decade was incredible: from rock to samba, from pop to forró, from new wave to sertaneja music. The 80s were truly musically democratic.</p>
+                </div>
+            </div>
+
+            <div class="spotify-section">
+                <h2>
+                    <span class="pt">Playlist dos Anos 80</span>
+                    <span class="en">80s Playlist</span>
+                </h2>
+                <div class="spotify-player">
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX1npqmpFAiNZ?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipe">
+        <div class="container">
+            <h1>
+                <span class="pt">Nossa Equipe</span>
+                <span class="en">Our Team</span>
+            </h1>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <h3>Eduardo</h3>
+                    <p>
+                        <span class="pt">Apresentador</span>
+                        <span class="en">Presenter</span>
+                    </p>
+                </div>
+                
+                <div class="team-card">
+                    <h3>Natan</h3>
+                    <p>
+                        <span class="pt">Desenvolvedor</span>
+                        <span class="en">Developer</span>
+                    </p>
+                </div>
+                
+                <div class="team-card">
+                    <h3>Juliana</h3>
+                    <p>
+                        <span class="pt">Apresentadora</span>
+                        <span class="en">Presenter</span>
+                    </p>
+                </div>
+                
+                <div class="team-card">
+                    <h3>Nat</h3>
+                    <p>
+                        <span class="pt">Apresentadora</span>
+                        <span class="en">Presenter</span>
+                    </p>
+                </div>
+                
+                <div class="team-card teacher-card">
+                    <h3>
+                        <span class="pt">Professora Luana</span>
+                        <span class="en">Teacher Luana</span>
+                    </h3>
+                    <p>
+                        <span class="pt">Professora</span>
+                        <span class="en">Teacher</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>
+                <span class="pt">&copy; 2025 CNA - Cultura Nacional dos Anos 80</span>
+                <span class="en">&copy; 2025 CNA - National Culture of the 80s</span>
+            </p>
+            <div class="natan-info">
+                <p>
+                    <span class="pt">Feito com ❤️ por Natan</span>
+                    <span class="en">Made with ❤️ by Natan</span>
+                </p>
+                <div class="natan-links">
+                    <a href="https://natansites.com.br" target="_blank">
+                        <span class="pt">Site Oficial</span>
+                        <span class="en">Official Site</span>
+                    </a>
+                    <a href="https://natandev02.netlify.app" target="_blank">
+                        <span class="pt">Portfólio</span>
+                        <span class="en">Portfolio</span>
+                    </a>
+                    <a href="https://wa.me/5521992826074" target="_blank">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleLanguage() {
+            const body = document.body;
+            const currentLang = body.getAttribute('data-lang');
+            const newLang = currentLang === 'pt' ? 'en' : 'pt';
+            body.setAttribute('data-lang', newLang);
+            localStorage.setItem('preferredLanguage', newLang);
+        }
+
+        // Menu Hamburguer
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em um link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Fechar menu ao clicar fora
+        document.addEventListener('click', (e) => {
+            if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            if (sectionId === 'fatos' || sectionId === 'curiosidades') {
+                animateInfoCards();
+            }
+            if (sectionId === 'equipe') {
+                animateTeamCards();
+            }
+        }
+
+        function animateInfoCards() {
+            const cards = document.querySelectorAll('.info-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 150);
+                    }
+                });
+            }, { 
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            });
+
+            cards.forEach(card => {
+                card.classList.remove('visible');
+                observer.observe(card);
+            });
+        }
+
+        function animateTeamCards() {
+            const cards = document.querySelectorAll('.team-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 150);
+                    }
+                });
+            }, { 
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            });
+
+            cards.forEach(card => {
+                card.classList.remove('visible');
+                observer.observe(card);
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.info-card, .team-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (cardTop < windowHeight - 100) {
+                    card.classList.add('visible');
+                }
+            });
+        });
+
+        window.addEventListener('load', () => {
+            const savedLang = localStorage.getItem('preferredLanguage');
+            if (savedLang) {
+                document.body.setAttribute('data-lang', savedLang);
+            }
+            animateInfoCards();
+            animateTeamCards();
+        });
+    </script>
+</body>
+</html>
